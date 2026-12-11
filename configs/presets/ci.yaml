@@ -1,0 +1,31 @@
+# preset: ci —— CI 环境，追求确定性与可复现
+#
+# 关键差异：
+#   - strategy=static：不按剩余预算动态降级，输出必须逐字节可复现
+#   - trigger_match=word：避免子串误命中导致「同一 commit 两次跑出不同选择」
+version: 1
+
+budget:
+  total: 24000
+  reserve:
+    system: 1500
+    tools: 4000
+    output: 2000
+  strategy: static
+
+skills:
+  mode: index
+  index_detail: brief
+  dependency_depth: 2
+  trigger_match: word
+
+tools:
+  detail: brief
+  max_tools: 20
+
+pack:
+  enabled: true
+  compress: true
+  strict_aliases: true
+  gc:
+    grace_days: 0

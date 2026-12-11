@@ -1,0 +1,35 @@
+# ctxport 工作区配置
+version: 1
+
+workspace:
+  cwd: "."
+
+budget:
+  total: 24000
+  reserve:
+    system: 1500
+    tools: 4000
+    output: 2000
+  strategy: shrink-flex
+
+layers: [agents, skills, tools, files]
+
+skills:
+  mode: index
+  max_index_entries: 40
+  dependency_depth: 2
+  index_detail: brief
+
+tools:
+  detail: brief
+  max_tools: 20
+  include: ["*"]
+  sources:
+    - path: specs/mcp.json
+      server: filekit
+
+templates:
+  root: templates
+  entry: agent-context.md
+  variables:
+    team: "platform"

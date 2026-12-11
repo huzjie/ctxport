@@ -1,0 +1,14 @@
+{
+  "server": "filekit",
+  "tools": [
+    {"name": "read_file", "description": "读取文件内容。支持按行范围读取。",
+     "inputSchema": {"type": "object", "properties": {
+        "path": {"type": "string", "description": "相对路径"},
+        "start": {"type": "integer", "description": "起始行"}},
+        "required": ["path"]}},
+    {"name": "write_file", "description": "写入文件。会覆盖已有内容。",
+     "inputSchema": {"type": "object", "properties": {
+        "path": {"type": "string"}, "content": {"type": "string"}},
+        "required": ["path", "content"]}}
+  ]
+}

@@ -1,0 +1,17 @@
+apiVersion: v2
+name: ctxport
+description: 可移植智能体上下文的编译与装载器（零依赖）
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - ai
+  - agent
+  - context
+  - llm
+  - prompt
+home: https://github.com/huzjie/ctxport
+sources:
+  - https://github.com/huzjie/ctxport
+maintainers:
+  - name: ctxport contributors

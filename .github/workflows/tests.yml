@@ -1,0 +1,85 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unittest:
+    name: py${{ matrix.py }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        py: ["3.8", "3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.py }}
+
+      # 零依赖：这一行是刻意的，用来证明「不需要 pip install」
+      - name: Verify zero dependencies
+        run: python -c "import ctxport; print(ctxport.__name__, 'ok')"
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Environment doctor
+        run: python -m ctxport doctor --json
+
+  examples:
+    name: examples
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run every example
+        shell: bash
+        run: |
+          set -e
+          for f in examples/*.py; do
+            echo "── $f"
+            python "$f"
+          done
+
+  pack:
+    name: pack pipeline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build packs
+        run: python -m ctxport pack build --rebalance
+
+      - name: Doctor
+        run: python -m ctxport pack doctor
+
+      - name: Verify CAS integrity
+        run: python -m ctxport pack verify
+
+      - name: Savings report
+        run: python -m ctxport pack savings
+
+      - name: Workspace healthcheck
+        run: python tools/pack_healthcheck.py --report health.json
+
+      - name: Ref audit
+        run: python tools/ref_audit.py --json
+
+      - name: Upload health report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: health-report
+          path: health.json
+          retention-days: 7

@@ -1,0 +1,28 @@
+# preset: lean —— 极小上下文，用于小模型 / 低配额场景
+#
+# 目标：总预算压到 8k 以内，技能只留索引，工具只留名字。
+# 代价：模型看不到技能细节，需要它自己显式请求。
+version: 1
+
+budget:
+  total: 8000
+  reserve:
+    system: 1200
+    tools: 1500
+    output: 800
+  strategy: shrink-hard
+
+skills:
+  mode: index
+  max_index_entries: 60
+  index_detail: brief
+  dependency_depth: 1
+
+tools:
+  detail: name_only
+  max_tools: 10
+
+pack:
+  enabled: true
+  per_pack_budget: 1200
+  ref_depth: 1

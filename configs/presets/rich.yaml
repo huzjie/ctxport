@@ -1,0 +1,31 @@
+# preset: rich —— 大上下文模型（200k+）专用
+#
+# 目标：不追求省 token，追求「一轮就把该给的全给到」，
+# 减少模型反复请求上下文造成的多轮开销。
+version: 1
+
+budget:
+  total: 120000
+  reserve:
+    system: 4000
+    tools: 12000
+    output: 8000
+  strategy: shrink-flex
+
+skills:
+  mode: body
+  max_index_entries: 120
+  index_detail: full
+  dependency_depth: 4
+
+tools:
+  detail: full
+  max_tools: 50
+
+pack:
+  enabled: true
+  ref_depth: 3
+  per_pack_budget: 20000
+  max_must_ratio: 0.9
+  gc:
+    grace_days: 30

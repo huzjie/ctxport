@@ -1,0 +1,32 @@
+# preset: balanced —— 默认推荐配置
+#
+# 目标：索引态控制在总预算的 5% 以内，单包按需装载留足余量。
+version: 1
+
+budget:
+  total: 24000
+  reserve:
+    system: 1500
+    tools: 4000
+    output: 2000
+  strategy: shrink-flex
+
+skills:
+  mode: index
+  max_index_entries: 40
+  index_detail: brief
+  dependency_depth: 2
+
+tools:
+  detail: brief
+  max_tools: 20
+
+pack:
+  enabled: true
+  shard_depth: 2
+  compress: true
+  max_must_ratio: 0.75
+  ref_depth: 2
+  per_pack_budget: 4000
+  gc:
+    grace_days: 7

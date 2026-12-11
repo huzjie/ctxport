@@ -1,0 +1,250 @@
+{
+  "budget": {
+    "actions": [],
+    "available": 16500,
+    "budget": 24000,
+    "headroom": 16214,
+    "overflow": [],
+    "reserved": 7500,
+    "strategy": "shrink-flex",
+    "used": 286,
+    "warnings": []
+  },
+  "capabilities": {
+    "demanded": {},
+    "provided": {
+      "deploy": [
+        "k8s_rollout"
+      ]
+    }
+  },
+  "conflicts": {
+    "agents": [
+      {
+        "key": "max_line",
+        "sources": [
+          {
+            "path": "AGENTS.md",
+            "value": 100
+          },
+          {
+            "path": "src/api/AGENTS.md",
+            "value": 120
+          }
+        ],
+        "winner": "src/api/AGENTS.md"
+      }
+    ],
+    "tools": []
+  },
+  "context_fingerprint": "5a77340e58a3c30d94cec1970ef5531f",
+  "costs": {
+    "agents": 82,
+    "files": 0,
+    "final": 480,
+    "skills": 138,
+    "tools": 66,
+    "total": 286
+  },
+  "gate": {
+    "blocked": [],
+    "degraded": [],
+    "notes": [],
+    "ok": true,
+    "provided": [
+      "deploy"
+    ]
+  },
+  "generator": {
+    "build": "ctxport-1.0.0-r1",
+    "name": "ctxport",
+    "version": "1.0.0"
+  },
+  "items": [
+    {
+      "cost": 82,
+      "key": "agents",
+      "kind": "agents",
+      "level": "full",
+      "lines": 12,
+      "optional": false,
+      "original_cost": 82,
+      "priority": 0,
+      "stats": {}
+    },
+    {
+      "cost": 138,
+      "key": "skills:index",
+      "kind": "skills",
+      "level": "full",
+      "lines": 9,
+      "optional": true,
+      "original_cost": 138,
+      "priority": 50,
+      "stats": {
+        "description": "技能索引",
+        "detail": "brief",
+        "skill_ids": [
+          "test-run",
+          "deploy"
+        ]
+      }
+    },
+    {
+      "cost": 66,
+      "key": "tools:list",
+      "kind": "tools",
+      "level": "full",
+      "lines": 8,
+      "optional": true,
+      "original_cost": 66,
+      "priority": 60,
+      "stats": {
+        "description": "工具清单",
+        "detail": "brief"
+      }
+    }
+  ],
+  "layers": {
+    "agents": [
+      {
+        "always_apply": true,
+        "depth": 0,
+        "fingerprint": "cd5b420c78d801ed",
+        "name": "root-agents",
+        "path": "AGENTS.md",
+        "priority": 100,
+        "rules": {
+          "commit": "conventional",
+          "max_line": 100,
+          "style": "spaces"
+        },
+        "scope": []
+      },
+      {
+        "always_apply": true,
+        "depth": 2,
+        "fingerprint": "6b3d9b3117d085a1",
+        "name": "api-agents",
+        "path": "src/api/AGENTS.md",
+        "priority": 100,
+        "rules": {
+          "max_line": 120
+        },
+        "scope": [
+          "src/api"
+        ]
+      }
+    ],
+    "skills": [
+      {
+        "always_apply": false,
+        "budget_estimate": 0,
+        "conflicts": [],
+        "dependencies": [],
+        "description": "运行单元测试与集成测试，产出覆盖率报告。",
+        "files": [],
+        "fingerprint": "f05599f4a1825d73",
+        "id": "test-run",
+        "keywords": [],
+        "name": "test-run",
+        "path": "skills/test-run/SKILL.md",
+        "priority": 60,
+        "requires_capabilities": [],
+        "requires_tools": [],
+        "triggers": [
+          "测试",
+          "test",
+          "跑测试"
+        ],
+        "version": "0.0.0"
+      },
+      {
+        "always_apply": false,
+        "budget_estimate": 0,
+        "conflicts": [],
+        "dependencies": [
+          "test-run"
+        ],
+        "description": "把服务部署到测试环境；包含镜像构建、k8s 滚动更新与回滚。",
+        "files": [],
+        "fingerprint": "0d8fef88b45ce72e",
+        "id": "deploy",
+        "keywords": [
+          "k8s",
+          "helm",
+          "rollout"
+        ],
+        "name": "deploy",
+        "path": "skills/deploy/SKILL.md",
+        "priority": 80,
+        "requires_capabilities": [],
+        "requires_tools": [],
+        "triggers": [
+          "部署",
+          "deploy",
+          "上线"
+        ],
+        "version": "0.0.0"
+      }
+    ],
+    "tools": [
+      {
+        "name": "read_file",
+        "required": [
+          "path"
+        ],
+        "server": "filekit",
+        "source": "specs/mcp.json"
+      },
+      {
+        "name": "write_file",
+        "required": [
+          "path",
+          "content"
+        ],
+        "server": "filekit",
+        "source": "specs/mcp.json"
+      }
+    ]
+  },
+  "profile": "",
+  "query": "把服务部署到测试环境",
+  "schema_version": 1,
+  "selection": {
+    "conflicts": [],
+    "graph_levels": {
+      "deploy": 0,
+      "test-run": 0
+    },
+    "order": [
+      "test-run",
+      "deploy"
+    ],
+    "query_hits": {
+      "deploy": [
+        "部署"
+      ],
+      "test-run": [
+        "测试"
+      ]
+    },
+    "reasons": {
+      "deploy": "触发命中: 部署",
+      "test-run": "触发命中: 测试"
+    }
+  },
+  "stats": {
+    "agents": 2,
+    "errors": 0,
+    "skills_found": 2,
+    "skills_selected": 2,
+    "tools_found": 2
+  },
+  "warnings": [],
+  "workspace": {
+    "cwd": ".",
+    "fingerprint": "40953ddea4e773fa",
+    "root": "C:\\Users\\Administrator\\WorkBuddy\\2026-07-13-13-59-03\\ai-daily-agent\\ctxport"
+  }
+}

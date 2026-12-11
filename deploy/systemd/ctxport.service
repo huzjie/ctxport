@@ -1,0 +1,51 @@
+[Unit]
+Description=ctxport 智能体上下文网关
+Documentation=https://github.com/huzjie/ctxport
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ctxport
+Group=ctxport
+WorkingDirectory=/opt/ctxport
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=CTXPORT_ROOT=/opt/ctxport
+
+# 零依赖：不用虚拟环境也不会和系统包冲突
+ExecStart=/usr/bin/python3 -m ctxport gateway --host 127.0.0.1 --port 8787
+ExecReload=/bin/kill -HUP $MAINPID
+
+# 重启策略：只在异常退出时拉起来。
+# on-failure 而非 always —— 配置错误时反复重启只会刷日志，不会自愈。
+Restart=on-failure
+RestartSec=3
+StartLimitBurst=5
+StartLimitIntervalSec=60
+
+# 安全加固
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/ctxport/data /opt/ctxport/dist
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=false
+CapabilityBoundingSet=
+
+# 资源限制（防止一次异常请求把机器拖垮）
+MemoryMax=512M
+CPUQuota=100%
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ctxport
+
+[Install]
+WantedBy=multi-user.target

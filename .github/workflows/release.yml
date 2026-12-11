@@ -1,0 +1,43 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-dist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile context (sdist-like artifact)
+        run: |
+          python -m ctxport compile
+          python -m ctxport pack build --rebalance
+
+      - name: Package
+        run: |
+          mkdir -p out
+          tar -czf out/ctxport-${{ github.ref_name }}.tar.gz \
+            ctxport configs templates docs adr skills specs \
+            ctxport.yaml README.md LICENSE
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctxport-dist
+          path: out/*.tar.gz
+
+      - name: Create release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*.tar.gz
+          generate_release_notes: true

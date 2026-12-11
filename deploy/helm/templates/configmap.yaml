@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "ctxport.fullname" . }}
+  labels:
+    {{- include "ctxport.labels" . | nindent 4 }}
+data:
+  ctxport.yaml: |
+    version: 1
+    workspace:
+      cwd: "."
+    budget:
+      total: {{ .Values.budget.total }}
+      reserve:
+        system: {{ .Values.budget.reserveSystem }}
+        tools: {{ .Values.budget.reserveTools }}
+        output: {{ .Values.budget.reserveOutput }}
+      strategy: {{ .Values.budget.strategy }}
+    layers: [agents, skills, tools, files]
+    skills:
+      mode: {{ .Values.skills.mode }}
+      max_index_entries: {{ .Values.skills.maxIndexEntries }}
+      index_detail: {{ .Values.skills.indexDetail }}
+      dependency_depth: {{ .Values.skills.dependencyDepth }}
+    tools:
+      detail: {{ .Values.tools.detail }}
+      max_tools: {{ .Values.tools.maxTools }}
+    templates:
+      root: templates
+      entry: agent-context.md
+    pack:
+      enabled: {{ .Values.pack.enabled }}
+      dir: data/packs
+      shard_depth: {{ .Values.pack.shardDepth }}
+      compress: {{ .Values.pack.compress }}
+      ref_depth: {{ .Values.pack.refDepth }}
+      per_pack_budget: {{ .Values.pack.perPackBudget }}
+      gc:
+        grace_days: {{ .Values.pack.gcGraceDays }}

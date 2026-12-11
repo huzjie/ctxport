@@ -1,0 +1,68 @@
+{
+  "build_id": "addaf06d126284e324ea3e9b18d6e35f6da4050e1a72031df0ffcbbe9540d00b",
+  "entries": {
+    "deploy": {
+      "addr": "ba8c5442d6bd2db07f8e386cfb645e31ca78f22bc776e3e44ad535a4c2945249",
+      "fingerprint": "0ac805ca37347348",
+      "fragments": 3,
+      "shard": "ba/8c",
+      "skill": "deploy",
+      "tokens": 41
+    },
+    "env-parity": {
+      "addr": "622363111cb3f134b28b01c7eb3aaf48213b4231347066075b345da91c127a62",
+      "fingerprint": "1bc0c702cee12bce",
+      "fragments": 10,
+      "shard": "62/23",
+      "skill": "env-parity",
+      "tokens": 1225
+    },
+    "incident-postmortem": {
+      "addr": "ef7869dd9b01dad201c6f88b0107c60cde0114561406e9bfa191a6c2c7287d9d",
+      "fingerprint": "f7982e41b48e3b91",
+      "fragments": 9,
+      "shard": "ef/78",
+      "skill": "incident-postmortem",
+      "tokens": 1371
+    },
+    "logs-that-answer": {
+      "addr": "862a7942e2a43af58152692bd8eccd51356859c5c1f1ae7d8d915843a81a8106",
+      "fingerprint": "c51ae73a6a57b53d",
+      "fragments": 9,
+      "shard": "86/2a",
+      "skill": "logs-that-answer",
+      "tokens": 1579
+    },
+    "prompt-cache-design": {
+      "addr": "de507a30fb897dfbdd4b1a00b646e12a424594b2d114dfdc510926a3b5980c36",
+      "fingerprint": "6ffc42488b5baec3",
+      "fragments": 10,
+      "shard": "de/50",
+      "skill": "prompt-cache-design",
+      "tokens": 1586
+    },
+    "sql-index-review": {
+      "addr": "38a730eb3f3194c79e43921135f5db8230cdfd8374227e38b46b38338869343b",
+      "fingerprint": "80092f654c2d8f09",
+      "fragments": 10,
+      "shard": "38/a7",
+      "skill": "sql-index-review",
+      "tokens": 1409
+    },
+    "test-run": {
+      "addr": "992a95db5aaa2aa06eb2796ebeb5e332c47524db42326243afab69ad83add83c",
+      "fingerprint": "6e996d4dcb3b1f70",
+      "fragments": 2,
+      "shard": "99/2a",
+      "skill": "test-run",
+      "tokens": 13
+    }
+  },
+  "generated_at": 1796966898,
+  "schema": "ctxport.packs-file/1",
+  "stats": {
+    "fragments": 53,
+    "packs": 7,
+    "tokens": 7224
+  }
+}

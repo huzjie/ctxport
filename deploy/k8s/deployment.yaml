@@ -1,0 +1,121 @@
+# K8s 部署：单副本即可（无状态、无外部依赖）
+# 需要多副本时把 replicas 调大，ctxport 之间不需要协调
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ctxport
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ctxport-config
+  namespace: ctxport
+data:
+  ctxport.yaml: |
+    version: 1
+    workspace:
+      cwd: "."
+    budget:
+      total: 24000
+      reserve:
+        system: 1500
+        tools: 4000
+        output: 2000
+      strategy: shrink-flex
+    layers: [agents, skills, tools, files]
+    skills:
+      mode: index
+      max_index_entries: 40
+      index_detail: brief
+      dependency_depth: 2
+    tools:
+      detail: brief
+      max_tools: 20
+    templates:
+      root: templates
+      entry: agent-context.md
+    pack:
+      enabled: true
+      dir: data/packs
+      shard_depth: 2
+      compress: true
+      ref_depth: 2
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ctxport
+  namespace: ctxport
+  labels:
+    app: ctxport
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ctxport
+  template:
+    metadata:
+      labels:
+        app: ctxport
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: ctxport
+          image: ctxport:1.0.0
+          imagePullPolicy: IfNotPresent
+          args: ["gateway", "--host", "0.0.0.0", "--port", "8080"]
+          ports:
+            - containerPort: 8080
+              name: http
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: config
+              mountPath: /work/ctxport.yaml
+              subPath: ctxport.yaml
+            - name: data
+              mountPath: /work/data
+      volumes:
+        - name: config
+          configMap:
+            name: ctxport-config
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ctxport
+  namespace: ctxport
+spec:
+  selector:
+    app: ctxport
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+  type: ClusterIP

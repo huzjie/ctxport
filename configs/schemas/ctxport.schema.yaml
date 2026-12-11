@@ -1,0 +1,85 @@
+# ctxport 配置 schema（人读版）
+#
+# 这个文件不参与运行时校验（运行时在 ctxport/config/schema.py），
+# 存在的目的是给使用者一份「能改什么、改了会怎样」的清单。
+# 放在 configs/schemas/ 下，既是文档也是 diff 的对象。
+
+version: 1
+
+workspace:
+  # 解析相对路径的基准目录
+  cwd: "."
+  # 扫描时跳过的目录，逗号分隔；默认已含 .git / node_modules / __pycache__
+  ignore: []
+
+budget:
+  # 上下文总预算（token）。必须为正整数
+  total: 24000
+  reserve:
+    # 系统提示词预留
+    system: 1500
+    # 工具定义预留
+    tools: 4000
+    # 输出预留
+    output: 2000
+  # shrink-flex | shrink-hard | static
+  strategy: shrink-flex
+
+layers:
+  # 装载层顺序。前面的层先占预算
+  order: [agents, skills, tools, files]
+
+skills:
+  # none | index | body
+  #   none  —— 完全不装技能
+  #   index —— 只装索引（两阶段加载的第一阶段）
+  #   body  —— 全文装载（回到朴素做法，仅用于对比）
+  mode: index
+  max_index_entries: 40
+  # brief | full | none
+  index_detail: brief
+  # 依赖闭包深度，1 表示只带直接依赖
+  dependency_depth: 2
+  # keyword | word | regex
+  trigger_match: keyword
+  # 无论如何都纳入的技能 id
+  auto_include: []
+
+tools:
+  # full | brief | name_only
+  detail: brief
+  max_tools: 20
+  include: ["*"]
+  sources: []
+
+templates:
+  root: templates
+  entry: agent-context.md
+  variables: {}
+
+output:
+  dir: dist
+  files:
+    context: CONTEXT.md
+    plan: context-plan.json
+
+pack:
+  # 上下文包（context pack）子系统
+  enabled: true
+  # CAS 根目录，相对 workspace.root
+  dir: data/packs
+  # 内容分片深度（2 表示 ab/cd/xxx）
+  shard_depth: 2
+  # 落盘是否压缩
+  compress: true
+  # must 片段占比超过这个值时，build --rebalance 会主动降级
+  max_must_ratio: 0.75
+  # 引用展开深度
+  ref_depth: 2
+  # 单包装载预算上限（None 表示不单独限制）
+  per_pack_budget: null
+  gc:
+    # 回收宽限期（天），宽限期内的对象一律不删
+    grace_days: 7
+  # 别名冲突时是否直接失败（false 会退化为按名字排序）
+  strict_aliases: true
