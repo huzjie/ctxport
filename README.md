@@ -236,7 +236,7 @@ ctxport/
 │       └── metrics.py      # 装载收益度量
 ├── tests/                  # 405 条单测
 ├── examples/               # 5 个可跑示例
-├── adr/                    # 17 条架构决策记录
+├── adr/                    # 18 条架构决策记录
 ├── docs/guides/            # 设计说明 + 使用指南
 ├── configs/presets/        # lean / balanced / rich / ci 四档预设
 ├── tools/                  # 体检与引用审计脚本
